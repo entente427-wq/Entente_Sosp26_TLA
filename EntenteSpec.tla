@@ -384,8 +384,7 @@ HandlePreAcceptOK(s, p, id) ==
                     /\ m.shardto = s 
             }
         IN
-        /\ IsQuorum(quorumOfMessages,id) 
-        \* I build the set of fast quorums from the messages, check if there is at least one, and CHOOSE it deterministically
+        /\  IsQuorum(quorumOfMessages,id) 
         /\  LET largestFastQuorum ==
                 { m \in quorumOfMessages : m.body.tq = initTimestamp[id]  }
             IN
